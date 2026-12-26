@@ -1,6 +1,6 @@
 # 002: Project skeleton
 
-Status: Approved
+Status: Done
 
 ## Problem
 We need a runnable base (server, database, migrations) before building features.
