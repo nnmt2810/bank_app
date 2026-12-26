@@ -1,6 +1,6 @@
 # 002: Project skeleton
 
-Status: Draft
+Status: Approved
 
 ## Problem
 We need a runnable base (server, database, migrations) before building features.
@@ -51,3 +51,4 @@ API: `GET /health` returns `200 {"status":"ok"}`, or `503` if the database is un
 
 ## Change log
 - 2026-12-26: First draft.
+- 2026-12-26: Approved.
