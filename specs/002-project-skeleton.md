@@ -15,7 +15,7 @@ We need a runnable base (server, database, migrations) before building features.
 
 Tools to install: Git, Go, Docker Desktop.
 
-Go packages: `github.com/gin-gonic/gin`, `github.com/jackc/pgx/v5`.
+Go packages: `github.com/gin-gonic/gin`, `github.com/jackc/pgx/v5`, `github.com/joho/godotenv` (load `.env`).
 Migrations run with the `migrate/migrate` Docker image, sqlc with `sqlc/sqlc`.
 
 ```
@@ -52,3 +52,4 @@ API: `GET /health` returns `200 {"status":"ok"}`, or `503` if the database is un
 ## Change log
 - 2026-12-26: First draft.
 - 2026-12-26: Approved.
+- 2026-12-26: Added godotenv, since Go does not load .env files by itself.
