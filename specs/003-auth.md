@@ -1,6 +1,6 @@
 # 003: Authentication
 
-Status: Approved
+Status: Done
 
 ## Problem
 The system must know who is calling before anyone can touch an account.
@@ -44,12 +44,16 @@ Packages: `github.com/golang-jwt/jwt/v5`, `golang.org/x/crypto/bcrypt`, sqlc for
 
 Known limit: after logout, an access token stays valid until it expires (at most 15 minutes).
 
+Known limit: login with an unknown email answers faster than with a wrong password, which hints whether an email exists (sign-up 409 already reveals this). Revisit with rate limiting.
+
+Testing: API tests use a real PostgreSQL database from `TEST_DATABASE_URL`, whose name must end in `_test`; it is wiped before each test.
+
 ## Acceptance criteria
-- [ ] Sign up then log in succeeds
-- [ ] Duplicate email returns 409
-- [ ] Wrong password returns 401
-- [ ] Missing, expired or altered access token returns 401
-- [ ] Refresh after logout returns 401
+- [x] Sign up then log in succeeds
+- [x] Duplicate email returns 409
+- [x] Wrong password returns 401
+- [x] Missing, expired or altered access token returns 401
+- [x] Refresh after logout returns 401
 
 ## Self-check questions
 1. Why can an access token still work after logout?
@@ -58,3 +62,4 @@ Known limit: after logout, an access token stays valid until it expires (at most
 ## Change log
 - 2026-12-27: First draft.
 - 2026-12-27: Approved.
+- 2026-12-27: Done. All acceptance tests pass.
