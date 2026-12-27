@@ -14,3 +14,8 @@ UPDATE accounts
 SET balance = balance + sqlc.arg(amount)
 WHERE id = sqlc.arg(id) AND user_id = sqlc.arg(user_id)
 RETURNING *;
+
+-- name: GetAccountForUpdate :one
+SELECT * FROM accounts
+WHERE id = $1
+FOR NO KEY UPDATE;

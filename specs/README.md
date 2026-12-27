@@ -17,5 +17,5 @@ Specs are the source of truth: **write and approve the spec before writing code.
 | 002-project-skeleton | Folder structure, Docker | Done |
 | 003-auth | Sign up, log in, tokens | Done |
 | 004-accounts-deposit | Open account, simulated deposit | Done |
-| 005-transfers | Transactions, locking | Draft |
+| 005-transfers | Transactions, locking | Done |
 | 006-history | Transaction history | Not written |

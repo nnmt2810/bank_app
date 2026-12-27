@@ -24,6 +24,7 @@ func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker, st *store.
 	router.POST("/users", createUser(queries))
 	router.POST("/auth/refresh", refresh(queries, tokens))
 	router.POST("/auth/logout", logout(queries))
+	router.POST("/transfers", requireAuth(tokens), createTransfer(st))
 	router.GET("/users/me", requireAuth(tokens), getMe(queries))
 	
 	accounts := router.Group("/accounts", requireAuth(tokens))
