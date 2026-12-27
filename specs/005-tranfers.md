@@ -1,6 +1,6 @@
 # 005: Transfers
 
-Status: Draft
+Status: Approved
 
 ## Problem
 Users need to send money to another account without ever losing or creating money.
@@ -54,3 +54,4 @@ Known limit: a repeated request transfers twice until idempotency keys (phase 2)
 
 ## Change log
 - 2026-12-27: First draft.
+- 2026-12-27: Approved.
