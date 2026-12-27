@@ -1,6 +1,6 @@
 # 004: Accounts and deposit
 
-Status: Approved
+Status: Done
 
 ## Problem
 A logged-in user needs accounts with money before transfers can exist.
@@ -41,12 +41,12 @@ Deposit flow, in one transaction:
 Known limit: a repeated deposit request adds money twice until idempotency keys (phase 2).
 
 ## Acceptance criteria
-- [ ] Open, list and view an account
-- [ ] Second account with the same currency returns 409
-- [ ] Deposit updates the balance and creates one entry
-- [ ] Invalid amount returns 400
-- [ ] Another user's account returns 404 and is unchanged
-- [ ] 10 concurrent deposits give the exact total
+- [x] Open, list and view an account
+- [x] Second account with the same currency returns 409
+- [x] Deposit updates the balance and creates one entry
+- [x] Invalid amount returns 400
+- [x] Another user's account returns 404 and is unchanged
+- [x] 10 concurrent deposits give the exact total
 
 ## Self-check questions
 1. Why must the balance update and the entry share a transaction?
@@ -55,3 +55,4 @@ Known limit: a repeated deposit request adds money twice until idempotency keys 
 ## Change log
 - 2026-12-27: First draft.
 - 2026-12-27: Approved.
+- 2026-12-27: Done. All acceptance tests pass.
