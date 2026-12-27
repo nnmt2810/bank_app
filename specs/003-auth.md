@@ -1,6 +1,6 @@
 # 003: Authentication
 
-Status: Draft
+Status: Approved
 
 ## Problem
 The system must know who is calling before anyone can touch an account.
@@ -57,3 +57,4 @@ Known limit: after logout, an access token stays valid until it expires (at most
 
 ## Change log
 - 2026-12-27: First draft.
+- 2026-12-27: Approved.
