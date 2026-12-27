@@ -21,6 +21,9 @@ func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker) *gin.Engin
 
 	router.POST("/auth/login", login(queries, tokens))
 	router.POST("/users", createUser(queries))
+	router.POST("/auth/refresh", refresh(queries, tokens))
+	router.POST("/auth/logout", logout(queries))
+	router.GET("/users/me", requireAuth(tokens), getMe(queries))
 	
 
 	router.GET("/health", func(c *gin.Context) {

@@ -81,3 +81,16 @@ func createUser(queries *sqlc.Queries) gin.HandlerFunc {
 		})
 	}
 }
+
+func getMe(queries *sqlc.Queries) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		user, err := queries.GetUserByID(c.Request.Context(), c.GetInt64(userIDKey))
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "internal error"})
+			return
+		}
+		c.JSON(http.StatusOK, userResponse{
+			ID: user.ID, Email: user.Email, FullName: user.FullName, CreatedAt: user.CreatedAt,
+		})
+	}
+}
