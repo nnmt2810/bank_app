@@ -1,6 +1,6 @@
 # 004: Accounts and deposit
 
-Status: Draft
+Status: Approved
 
 ## Problem
 A logged-in user needs accounts with money before transfers can exist.
@@ -54,3 +54,4 @@ Known limit: a repeated deposit request adds money twice until idempotency keys 
 
 ## Change log
 - 2026-12-27: First draft.
+- 2026-12-27: Approved.

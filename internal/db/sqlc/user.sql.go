@@ -16,9 +16,9 @@ RETURNING id, email, password_hash, full_name, created_at
 `
 
 type CreateUserParams struct {
-	Email        string
-	PasswordHash string
-	FullName     string
+	Email        string `json:"email"`
+	PasswordHash string `json:"password_hash"`
+	FullName     string `json:"full_name"`
 }
 
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, error) {
