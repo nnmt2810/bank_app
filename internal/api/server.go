@@ -9,6 +9,7 @@ import (
 
 	sqlc "bank/internal/db/sqlc"
 	"bank/internal/token"
+	"bank/internal/store"
 )
 
 // Pinger is anything that can check a database connection.
@@ -16,7 +17,7 @@ type Pinger interface {
 	Ping(ctx context.Context) error
 }
 
-func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker) *gin.Engine {
+func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker, st *store.Store) *gin.Engine {
 	router := gin.Default()
 
 	router.POST("/auth/login", login(queries, tokens))
@@ -25,6 +26,11 @@ func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker) *gin.Engin
 	router.POST("/auth/logout", logout(queries))
 	router.GET("/users/me", requireAuth(tokens), getMe(queries))
 	
+	accounts := router.Group("/accounts", requireAuth(tokens))
+	accounts.POST("", createAccount(queries))
+	accounts.GET("", listAccounts(queries))
+	accounts.GET("/:id", getAccount(queries))
+	accounts.POST("/:id/deposit", deposit(st))
 
 	router.GET("/health", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
