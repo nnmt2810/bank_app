@@ -12,43 +12,43 @@ import (
 )
 
 type Account struct {
-	ID        int64
-	UserID    int64
-	Currency  string
-	Balance   int64
-	CreatedAt time.Time
+	ID        int64     `json:"id"`
+	UserID    int64     `json:"user_id"`
+	Currency  string    `json:"currency"`
+	Balance   int64     `json:"balance"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 type Entry struct {
-	ID           int64
-	AccountID    int64
-	TransferID   pgtype.Int8
-	Amount       int64
-	BalanceAfter int64
-	CreatedAt    time.Time
+	ID           int64       `json:"id"`
+	AccountID    int64       `json:"account_id"`
+	TransferID   pgtype.Int8 `json:"transfer_id"`
+	Amount       int64       `json:"amount"`
+	BalanceAfter int64       `json:"balance_after"`
+	CreatedAt    time.Time   `json:"created_at"`
 }
 
 type Session struct {
-	ID               uuid.UUID
-	UserID           int64
-	RefreshTokenHash string
-	ExpiresAt        time.Time
-	RevokedAt        pgtype.Timestamptz
-	CreatedAt        time.Time
+	ID               uuid.UUID          `json:"id"`
+	UserID           int64              `json:"user_id"`
+	RefreshTokenHash string             `json:"refresh_token_hash"`
+	ExpiresAt        time.Time          `json:"expires_at"`
+	RevokedAt        pgtype.Timestamptz `json:"revoked_at"`
+	CreatedAt        time.Time          `json:"created_at"`
 }
 
 type Transfer struct {
-	ID            int64
-	FromAccountID int64
-	ToAccountID   int64
-	Amount        int64
-	CreatedAt     time.Time
+	ID            int64     `json:"id"`
+	FromAccountID int64     `json:"from_account_id"`
+	ToAccountID   int64     `json:"to_account_id"`
+	Amount        int64     `json:"amount"`
+	CreatedAt     time.Time `json:"created_at"`
 }
 
 type User struct {
-	ID           int64
-	Email        string
-	PasswordHash string
-	FullName     string
-	CreatedAt    time.Time
+	ID           int64     `json:"id"`
+	Email        string    `json:"email"`
+	PasswordHash string    `json:"password_hash"`
+	FullName     string    `json:"full_name"`
+	CreatedAt    time.Time `json:"created_at"`
 }

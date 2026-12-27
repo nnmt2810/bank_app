@@ -14,6 +14,7 @@ import (
 
 	sqlc "bank/internal/db/sqlc"
 	"bank/internal/token"
+	"bank/internal/store"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
@@ -56,7 +57,7 @@ func newTestRouter(t *testing.T) *gin.Engine {
 			t.Fatalf("migrate %s: %v", file, err)
 		}
 	}
-	return NewRouter(pool, sqlc.New(pool), token.NewMaker(testSecret))
+	return NewRouter(pool, sqlc.New(pool), token.NewMaker(testSecret), store.New(pool))
 }
 
 // call sends one request and returns the status and decoded JSON body.

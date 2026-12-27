@@ -19,10 +19,10 @@ RETURNING id, user_id, refresh_token_hash, expires_at, revoked_at, created_at
 `
 
 type CreateSessionParams struct {
-	ID               uuid.UUID
-	UserID           int64
-	RefreshTokenHash string
-	ExpiresAt        time.Time
+	ID               uuid.UUID `json:"id"`
+	UserID           int64     `json:"user_id"`
+	RefreshTokenHash string    `json:"refresh_token_hash"`
+	ExpiresAt        time.Time `json:"expires_at"`
 }
 
 func (q *Queries) CreateSession(ctx context.Context, arg CreateSessionParams) (Session, error) {
