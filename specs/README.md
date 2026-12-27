@@ -14,8 +14,8 @@ Specs are the source of truth: **write and approve the spec before writing code.
 |---|---|---|
 | 000-overview | Scope, tech stack, global rules | Approved |
 | 001-database | Table design | Approved |
-| 002-project-skeleton | Folder structure, Docker | Approved |
-| 003-auth | Sign up, log in, tokens | Not written |
+| 002-project-skeleton | Folder structure, Docker | Done |
+| 003-auth | Sign up, log in, tokens | Done |
 | 004-accounts-deposit | Open account, simulated deposit | Not written |
 | 005-transfers | Transactions, locking | Not written |
 | 006-history | Transaction history | Not written |
