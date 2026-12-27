@@ -10,6 +10,7 @@ import (
 type Config struct {
 	DatabaseURL   string
 	ServerAddress string
+	JWTSecret     string
 }
 
 func Load() (Config, error) {
@@ -19,9 +20,14 @@ func Load() (Config, error) {
 	cfg := Config{
 		DatabaseURL:   os.Getenv("DATABASE_URL"),
 		ServerAddress: os.Getenv("SERVER_ADDRESS"),
+		JWTSecret:     os.Getenv("JWT_SECRET"),
 	}
 	if cfg.DatabaseURL == "" || cfg.ServerAddress == "" {
 		return Config{}, errors.New("DATABASE_URL and SERVER_ADDRESS are required")
+	}
+	
+	if len(cfg.JWTSecret) < 32 {
+		return Config{}, errors.New("JWT_SECRET must be at least 32 bytes")
 	}
 	return cfg, nil
 }

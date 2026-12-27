@@ -7,6 +7,7 @@ import (
 	"bank/internal/api"
 	"bank/internal/config"
 	sqlc "bank/internal/db/sqlc"
+	"bank/internal/token"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -23,7 +24,7 @@ func main() {
 	}
 	defer pool.Close()
 
-		if err := api.NewRouter(pool, sqlc.New(pool)).Run(cfg.ServerAddress); err != nil {
+		if err := api.NewRouter(pool, sqlc.New(pool), token.NewMaker(cfg.JWTSecret)).Run(cfg.ServerAddress); err != nil {
 		log.Fatalf("run server: %v", err)
 	}
 }
