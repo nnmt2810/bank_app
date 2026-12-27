@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	sqlc "bank/internal/db/sqlc"
 )
 
 // Pinger is anything that can check a database connection.
@@ -13,8 +14,10 @@ type Pinger interface {
 	Ping(ctx context.Context) error
 }
 
-func NewRouter(db Pinger) *gin.Engine {
+func NewRouter(db Pinger, queries *sqlc.Queries) *gin.Engine {
 	router := gin.Default()
+
+	router.POST("/users", createUser(queries))
 
 	router.GET("/health", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
