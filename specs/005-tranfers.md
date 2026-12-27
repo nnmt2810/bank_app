@@ -1,6 +1,6 @@
 # 005: Transfers
 
-Status: Approved
+Status: Done
 
 ## Problem
 Users need to send money to another account without ever losing or creating money.
@@ -40,13 +40,13 @@ Flow, in one transaction:
 Known limit: a repeated request transfers twice until idempotency keys (phase 2).
 
 ## Acceptance criteria
-- [ ] Transfer moves money and creates one transfer and two entries
-- [ ] Insufficient balance returns 422 and changes nothing
-- [ ] Currency mismatch returns 422
-- [ ] Same account returns 400
-- [ ] Source owned by another user returns 404
-- [ ] Concurrent transfers never make a balance negative
-- [ ] Concurrent A to B and B to A transfers finish without deadlock
+- [x] Transfer moves money and creates one transfer and two entries
+- [x] Insufficient balance returns 422 and changes nothing
+- [x] Currency mismatch returns 422
+- [x] Same account returns 400
+- [x] Source owned by another user returns 404
+- [x] Concurrent transfers never make a balance negative
+- [x] Concurrent A to B and B to A transfers finish without deadlock
 
 ## Self-check questions
 1. Why lock before checking the balance?
@@ -55,3 +55,4 @@ Known limit: a repeated request transfers twice until idempotency keys (phase 2)
 ## Change log
 - 2026-12-27: First draft.
 - 2026-12-27: Approved.
+- 2026-12-27: Done. All acceptance tests pass.
