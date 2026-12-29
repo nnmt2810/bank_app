@@ -19,5 +19,5 @@ Specs are the source of truth: **write and approve the spec before writing code.
 | 004-accounts-deposit | Open account, simulated deposit | Done |
 | 005-transfers | Transactions, locking | Done |
 | 006-history | Transaction history | Done |
-| 007-cookie-auth | Refresh token in HttpOnly cookie | Draft |
+| 007-cookie-auth | Refresh token in HttpOnly cookie | Done |
 | 008-web-ui | Vue 3 app | Not written |

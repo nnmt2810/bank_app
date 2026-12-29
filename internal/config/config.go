@@ -11,6 +11,7 @@ type Config struct {
 	DatabaseURL   string
 	ServerAddress string
 	JWTSecret     string
+	CookieSecure   bool
 }
 
 func Load() (Config, error) {
@@ -21,6 +22,7 @@ func Load() (Config, error) {
 		DatabaseURL:   os.Getenv("DATABASE_URL"),
 		ServerAddress: os.Getenv("SERVER_ADDRESS"),
 		JWTSecret:     os.Getenv("JWT_SECRET"),
+		CookieSecure:  os.Getenv("COOKIE_SECURE") != "false",
 	}
 	if cfg.DatabaseURL == "" || cfg.ServerAddress == "" {
 		return Config{}, errors.New("DATABASE_URL and SERVER_ADDRESS are required")

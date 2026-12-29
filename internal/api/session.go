@@ -16,10 +16,6 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-type refreshRequest struct {
-	RefreshToken string `json:"refresh_token" binding:"required"`
-}
-
 var errInvalidSession = errors.New("invalid session")
 
 // findSession returns the session only if the token matches it.
@@ -44,45 +40,42 @@ func findSession(ctx context.Context, q *sqlc.Queries, raw string) (sqlc.Session
 
 func refresh(q *sqlc.Queries, tokens *token.Maker) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		var req refreshRequest
-		if err := c.ShouldBindJSON(&req); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "refresh_token is required"})
+		raw, err := c.Cookie(refreshCookie)
+		if err != nil {
+			fail(c, http.StatusUnauthorized, "invalid refresh token")
 			return
 		}
-		session, err := findSession(c.Request.Context(), q, req.RefreshToken)
+		session, err := findSession(c.Request.Context(), q, raw)
 		if err != nil && !errors.Is(err, errInvalidSession) {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "internal error"})
+			fail(c, http.StatusInternalServerError, "internal error")
 			return
 		}
-		// RevokedAt.Valid is true when the column is not NULL.
 		if err != nil || session.RevokedAt.Valid || time.Now().After(session.ExpiresAt) {
-			c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid refresh token"})
+			fail(c, http.StatusUnauthorized, "invalid refresh token")
 			return
 		}
 		accessToken, err := tokens.Create(session.UserID)
 		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "internal error"})
+			fail(c, http.StatusInternalServerError, "internal error")
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{"access_token": accessToken})
 	}
 }
 
-func logout(q *sqlc.Queries) gin.HandlerFunc {
+func logout(q *sqlc.Queries, secure bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		var req refreshRequest
-		if err := c.ShouldBindJSON(&req); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "refresh_token is required"})
-			return
+		if raw, err := c.Cookie(refreshCookie); err == nil {
+			session, err := findSession(c.Request.Context(), q, raw)
+			if err == nil {
+				err = q.RevokeSession(c.Request.Context(), session.ID)
+			}
+			if err != nil && !errors.Is(err, errInvalidSession) {
+				fail(c, http.StatusInternalServerError, "internal error")
+				return
+			}
 		}
-		session, err := findSession(c.Request.Context(), q, req.RefreshToken)
-		if err == nil {
-			err = q.RevokeSession(c.Request.Context(), session.ID)
-		}
-		if err != nil && !errors.Is(err, errInvalidSession) {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "internal error"})
-			return
-		}
+		setRefreshCookie(c, "", -1, secure)
 		c.Status(http.StatusNoContent)
 	}
 }

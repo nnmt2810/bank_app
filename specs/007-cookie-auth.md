@@ -1,6 +1,6 @@
 # 007: Refresh token in an HttpOnly cookie
 
-Status: Draft
+Status: Done
 
 ## Problem
 A browser app must keep the refresh token where JavaScript cannot read it.
@@ -35,11 +35,11 @@ The Vue dev proxy (008) must rewrite the cookie path from `/auth` to `/api/auth`
 Known limit: an XSS script can still call the API while the page is open.
 
 ## Acceptance criteria
-- [ ] Login sets the cookie with these attributes and returns no refresh token in the body
-- [ ] Refresh works with cookie and header
-- [ ] Missing header returns 403
-- [ ] Missing cookie on refresh returns 401
-- [ ] After logout, the old cookie returns 401
+- [x] Login sets the cookie with these attributes and returns no refresh token in the body
+- [x] Refresh works with cookie and header
+- [x] Missing header returns 403
+- [x] Missing cookie on refresh returns 401
+- [x] After logout, the old cookie returns 401
 
 ## Self-check questions
 1. What does HttpOnly protect against, and what does it not?
@@ -47,3 +47,5 @@ Known limit: an XSS script can still call the API while the page is open.
 
 ## Change log
 - 2026-12-29: First draft.
+- 2026-12-29: Approved.
+- 2026-12-29: Done. All acceptance tests pass.
