@@ -32,6 +32,7 @@ func NewRouter(db Pinger, queries *sqlc.Queries, tokens *token.Maker, st *store.
 	accounts.GET("", listAccounts(queries))
 	accounts.GET("/:id", getAccount(queries))
 	accounts.POST("/:id/deposit", deposit(st))
+	accounts.GET("/:id/entries", listEntries(queries))
 
 	router.GET("/health", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)

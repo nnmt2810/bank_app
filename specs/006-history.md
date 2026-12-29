@@ -1,6 +1,6 @@
 # 006: Transaction history
 
-Status: Draft
+Status: Done
 
 ## Problem
 A user needs to see why an account has its current balance.
@@ -35,11 +35,11 @@ Data: migration `000002` adds an index on `entries (account_id, id)`.
 | New migration | Edit `000001` | Applied migrations are never changed |
 
 ## Acceptance criteria
-- [ ] Deposit and transfer appear with the correct sign and counterparty
-- [ ] Pages have no duplicates and no gaps
-- [ ] Another user's account returns 404
-- [ ] Invalid limit returns 400
-- [ ] An account with no entries returns an empty list
+- [x] Deposit and transfer appear with the correct sign and counterparty
+- [x] Pages have no duplicates and no gaps
+- [x] Another user's account returns 404
+- [x] Invalid limit returns 400
+- [x] An account with no entries returns an empty list
 
 ## Self-check questions
 1. Why not use page numbers?
@@ -47,3 +47,5 @@ Data: migration `000002` adds an index on `entries (account_id, id)`.
 
 ## Change log
 - 2026-12-27: First draft.
+- 2026-12-27: Approved.
+- 2026-12-27: Done. All acceptance tests pass.

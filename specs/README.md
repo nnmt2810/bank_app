@@ -18,4 +18,4 @@ Specs are the source of truth: **write and approve the spec before writing code.
 | 003-auth | Sign up, log in, tokens | Done |
 | 004-accounts-deposit | Open account, simulated deposit | Done |
 | 005-transfers | Transactions, locking | Done |
-| 006-history | Transaction history | Draft |
+| 006-history | Transaction history | Done |
