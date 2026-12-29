@@ -7,6 +7,7 @@ package db
 
 import (
 	"context"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 )
@@ -41,4 +42,59 @@ func (q *Queries) CreateEntry(ctx context.Context, arg CreateEntryParams) (Entry
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const listEntries = `-- name: ListEntries :many
+SELECT e.id, e.amount, e.balance_after, e.created_at, e.transfer_id,
+       t.from_account_id, t.to_account_id
+FROM entries e
+LEFT JOIN transfers t ON t.id = e.transfer_id
+WHERE e.account_id = $1
+  AND ($2::bigint IS NULL OR e.id < $2)
+ORDER BY e.id DESC
+LIMIT $3
+`
+
+type ListEntriesParams struct {
+	AccountID int64       `json:"account_id"`
+	BeforeID  pgtype.Int8 `json:"before_id"`
+	PageLimit int32       `json:"page_limit"`
+}
+
+type ListEntriesRow struct {
+	ID            int64       `json:"id"`
+	Amount        int64       `json:"amount"`
+	BalanceAfter  int64       `json:"balance_after"`
+	CreatedAt     time.Time   `json:"created_at"`
+	TransferID    pgtype.Int8 `json:"transfer_id"`
+	FromAccountID pgtype.Int8 `json:"from_account_id"`
+	ToAccountID   pgtype.Int8 `json:"to_account_id"`
+}
+
+func (q *Queries) ListEntries(ctx context.Context, arg ListEntriesParams) ([]ListEntriesRow, error) {
+	rows, err := q.db.Query(ctx, listEntries, arg.AccountID, arg.BeforeID, arg.PageLimit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListEntriesRow{}
+	for rows.Next() {
+		var i ListEntriesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Amount,
+			&i.BalanceAfter,
+			&i.CreatedAt,
+			&i.TransferID,
+			&i.FromAccountID,
+			&i.ToAccountID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

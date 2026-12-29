@@ -1,6 +1,6 @@
 # 006: Transaction history
 
-Status: Draft
+Status: Approved
 
 ## Problem
 A user needs to see why an account has its current balance.
@@ -47,3 +47,4 @@ Data: migration `000002` adds an index on `entries (account_id, id)`.
 
 ## Change log
 - 2026-12-27: First draft.
+- 2026-12-27: Approved.
