@@ -31,7 +31,7 @@ func hashToken(raw string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func login(queries *sqlc.Queries, tokens *token.Maker) gin.HandlerFunc {
+func login(queries *sqlc.Queries, tokens *token.Maker, secure bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var req loginRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
@@ -79,9 +79,9 @@ func login(queries *sqlc.Queries, tokens *token.Maker) gin.HandlerFunc {
 			return
 		}
 
+		setRefreshCookie(c, refreshToken, int(refreshTTL.Seconds()), secure)
 		c.JSON(http.StatusOK, gin.H{
-			"access_token":  accessToken,
-			"refresh_token": refreshToken,
+			"access_token": accessToken,
 			"user": userResponse{
 				ID: user.ID, Email: user.Email, FullName: user.FullName, CreatedAt: user.CreatedAt,
 			},

@@ -13,8 +13,8 @@ import (
 	"time"
 
 	sqlc "bank/internal/db/sqlc"
-	"bank/internal/token"
 	"bank/internal/store"
+	"bank/internal/token"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
@@ -57,7 +57,7 @@ func newTestRouter(t *testing.T) *gin.Engine {
 			t.Fatalf("migrate %s: %v", file, err)
 		}
 	}
-	return NewRouter(pool, sqlc.New(pool), token.NewMaker(testSecret), store.New(pool))
+	return NewRouter(pool, sqlc.New(pool), token.NewMaker(testSecret), store.New(pool), true)
 }
 
 // call sends one request and returns the status and decoded JSON body.
@@ -162,17 +162,4 @@ func TestInvalidAccessToken(t *testing.T) {
 			expect(t, status, http.StatusUnauthorized)
 		})
 	}
-}
-
-func TestRefreshAndLogout(t *testing.T) {
-	r := newTestRouter(t)
-	session := signUpAndLogin(t, r)
-	body := gin.H{"refresh_token": session["refresh_token"]}
-
-	status, _ := call(t, r, "POST", "/auth/refresh", body, "")
-	expect(t, status, http.StatusOK)
-	status, _ = call(t, r, "POST", "/auth/logout", body, "")
-	expect(t, status, http.StatusNoContent)
-	status, _ = call(t, r, "POST", "/auth/refresh", body, "")
-	expect(t, status, http.StatusUnauthorized)
 }

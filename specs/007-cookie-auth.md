@@ -1,6 +1,6 @@
 # 007: Refresh token in an HttpOnly cookie
 
-Status: Draft
+Status: Approved
 
 ## Problem
 A browser app must keep the refresh token where JavaScript cannot read it.
@@ -47,3 +47,4 @@ Known limit: an XSS script can still call the API while the page is open.
 
 ## Change log
 - 2026-12-29: First draft.
+- 2026-12-29: Approved.
